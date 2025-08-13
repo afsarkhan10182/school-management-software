@@ -1393,32 +1393,38 @@
                 <!-- Input Panel -->
                 <div class="input-panel">
                    
+                    <!-- Custom Student Price -->
+                    <div class="input-group">
+                        <label for="customStudentPrice">Custom Price per Student (₹)</label>
+                        <input type="number" id="customStudentPrice" value="5" min="1" max="1000" step="0.01" placeholder="Enter your desired price per student">
+                    </div>
+
                     <!-- Student Count Section -->
                     <div class="input-group">
                         <label>Number of Students</label>
                         <div class="student-tabs">
-                            <div class="student-tab" data-students="300">
-                                <div class="student-count">300</div>
-                                <div class="student-label">Small</div>
-                            </div>
                             <div class="student-tab active" data-students="500">
                                 <div class="student-count">500</div>
-                                <div class="student-label">Medium</div>
-                            </div>
-                            <div class="student-tab" data-students="750">
-                                <div class="student-count">750</div>
-                                <div class="student-label">Large</div>
+                                <div class="student-label">Small</div>
                             </div>
                             <div class="student-tab" data-students="1000">
                                 <div class="student-count">1000</div>
-                                <div class="student-label">Big</div>
+                                <div class="student-label">Medium</div>
                             </div>
                             <div class="student-tab" data-students="1500">
                                 <div class="student-count">1500</div>
-                                <div class="student-label">Mega</div>
+                                <div class="student-label">Large</div>
                             </div>
                             <div class="student-tab" data-students="2000">
                                 <div class="student-count">2000</div>
+                                <div class="student-label">Big</div>
+                            </div>
+                            <div class="student-tab" data-students="2500">
+                                <div class="student-count">2500</div>
+                                <div class="student-label">Mega</div>
+                            </div>
+                            <div class="student-tab" data-students="3000">
+                                <div class="student-count">3000</div>
                                 <div class="student-label">Enterprise</div>
                             </div>
                         </div>
@@ -1575,7 +1581,7 @@
                 <h3>🏷️ White Labeling & Setup</h3>
                 <div class="white-label-content">
                     <div class="setup-cost">
-                        <h4>One-Time Setup Cost: ₹30,000</h4>
+                        <h4>One-Time Setup Cost: ₹20,000-40,000</h4>
                         <p>Includes complete customization and onboarding for your school</p>
                     </div>
                     <div class="setup-details">
@@ -1628,22 +1634,21 @@
                     <div class="detail-item">
                         <h4>Student Pricing (per month)</h4>
                         <ul>
-                            <li>Small School (≤500 students): ₹25/student</li>
-                            <li>Medium School (≤1500 students): ₹24/student</li>
-                            <li>Large School (≤3000 students): ₹22/student</li>
-                            <li>Enterprise School (>3000 students): ₹20/student</li>
+                            <li>Custom Price per Student: Set your own price</li>
+                            <li>Flexible Pricing: Adjust based on your needs</li>
+                            <li>Volume Discounts: Available for large schools</li>
                         </ul>
                     </div>
 
                                                                 <div class="detail-item">
                         <h4>Setup Fee: One-time Payment</h4>
                         <ul>
-                            <li>Small (≤300 students): ₹20,000</li>
-                            <li>Medium-small (≤500 students): ₹25,000</li>
-                            <li>Medium (≤750 students): ₹30,000</li>
-                            <li>Large-medium (≤1000 students): ₹35,000</li>
-                            <li>Large (≤1500 students): ₹40,000</li>
-                            <li>Enterprise (>1500 students): ₹45,000</li>
+                            <li>Small (≤500 students): ₹20,000</li>
+                            <li>Medium (≤1000 students): ₹25,000</li>
+                            <li>Large (≤1500 students): ₹30,000</li>
+                            <li>Big (≤2000 students): ₹35,000</li>
+                            <li>Mega (≤2500 students): ₹38,000</li>
+                            <li>Enterprise (>2500 students): ₹40,000</li>
                         </ul>
                     </div>
                     <div class="detail-item">
@@ -1700,7 +1705,7 @@
                         <div class="support-details">
                             <div class="support-feature">
                                 <span class="feature-name">Monthly Cost:</span>
-                                <span class="feature-value">₹6,000/month</span>
+                                <span class="feature-value">₹5,000/month</span>
                             </div>
                             <div class="support-feature">
                                 <span class="feature-name">Free Period:</span>
@@ -1727,7 +1732,7 @@
                 </div>
                 
                 <div class="support-note">
-                    <p><strong>Note:</strong> Email support is free with all plans. Live chat support (₹800/month) and maintenance (₹6,000/month) are additional charges apart from student payments. Setup costs are one-time additional charges.</p>
+                    <p><strong>Note:</strong> Email support is free with all plans. Live chat support (₹800/month) and maintenance (₹5,000/month) are additional charges apart from student payments. Setup costs are one-time additional charges.</p>
                 </div>
             </div>
         </div>
@@ -1758,18 +1763,8 @@
                 };
             }
 
-            calculateBasePrice(studentCount) {
-                let pricePerStudent = 0;
-                
-                if (studentCount <= 500) {
-                    pricePerStudent = this.pricingTiers.studentBased.small.price;
-                } else if (studentCount <= 1500) {
-                    pricePerStudent = this.pricingTiers.studentBased.medium.price;
-                } else if (studentCount <= 3000) {
-                    pricePerStudent = this.pricingTiers.studentBased.large.price;
-                } else {
-                    pricePerStudent = this.pricingTiers.studentBased.enterprise.price;
-                }
+            calculateBasePrice(studentCount, customPrice) {
+                const pricePerStudent = customPrice || 5; // Default to ₹5 if no custom price
 
                 return {
                     pricePerStudent,
@@ -1819,10 +1814,11 @@
                     staffCount,
                     selectedModules = [],
                     smsCount = 0,
-                    billingCycle = 'monthly'
+                    billingCycle = 'monthly',
+                    customStudentPrice = 5
                 } = options;
 
-                const baseCalculation = this.calculateBasePrice(studentCount);
+                const baseCalculation = this.calculateBasePrice(studentCount, customStudentPrice);
                 const staffPrice = this.calculateStaffPrice(staffCount);
                 const addonCalculation = this.calculateAddonCosts(selectedModules, smsCount);
                 
@@ -1855,6 +1851,7 @@
 
         // DOM elements
         const studentCountInput = document.getElementById('studentCount');
+        const customStudentPriceInput = document.getElementById('customStudentPrice');
         const staffCountInput = document.getElementById('staffCount');
         const smsCountInput = document.getElementById('smsCount');
         const billingTabs = document.querySelectorAll('.billing-tab');
@@ -1874,6 +1871,7 @@
 
         function updatePricing() {
             const studentCount = parseInt(studentCountInput.value) || 0;
+                            const customStudentPrice = parseFloat(customStudentPriceInput.value) || 5;
             const staffCount = parseInt(staffCountInput.value) || 0;
             const smsCount = parseInt(smsCountInput.value) || 0;
             
@@ -1895,7 +1893,8 @@
                 staffCount,
                 selectedModules,
                 smsCount,
-                billingCycle
+                billingCycle,
+                customStudentPrice
             });
 
             // Update display
@@ -1983,18 +1982,18 @@
                 let baseSetupFee = 20000; // Base fee starting from 20,000
                 
                 // Adjust base fee based on student count
-                if (studentCount <= 300) {
+                if (studentCount <= 500) {
                     baseSetupFee = 20000; // Small schools
-                } else if (studentCount <= 500) {
-                    baseSetupFee = 25000; // Medium-small schools
-                } else if (studentCount <= 750) {
-                    baseSetupFee = 30000; // Medium schools
                 } else if (studentCount <= 1000) {
-                    baseSetupFee = 35000; // Large-medium schools
+                    baseSetupFee = 25000; // Medium schools
                 } else if (studentCount <= 1500) {
-                    baseSetupFee = 40000; // Large schools
+                    baseSetupFee = 30000; // Large schools
+                } else if (studentCount <= 2000) {
+                    baseSetupFee = 35000; // Big schools
+                } else if (studentCount <= 2500) {
+                    baseSetupFee = 38000; // Mega schools
                 } else {
-                    baseSetupFee = 45000; // Enterprise schools
+                    baseSetupFee = 40000; // Enterprise schools
                 }
                 
                 // Setup fee for regular schools (no discount)
@@ -2024,6 +2023,7 @@
                 }
             });
         });
+        customStudentPriceInput.addEventListener('input', updatePricing);
         staffCountInput.addEventListener('input', updatePricing);
         smsCountInput.addEventListener('input', updatePricing);
 
