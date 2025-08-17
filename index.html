@@ -151,12 +151,25 @@
         <!-- Pricing Structure -->
         <section class="p-4 sm:p-6">
             <h3 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-gray-800">Pricing Structure</h3>
+            
+            <!-- Toggle Switch -->
+            <div class="flex justify-center items-center mb-8">
+                <span class="text-gray-700 font-medium mr-3">Monthly</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="billing-toggle" class="sr-only">
+                    <div class="w-11 h-6 bg-gray-200 rounded-full relative">
+                        <div class="toggle-knob absolute left-0.5 top-0.5 bg-white border border-gray-300 rounded-full h-5 w-5 transition-transform duration-200"></div>
+                    </div>
+                    <span class="ml-3 text-gray-700 font-medium">Yearly <span class="text-emerald font-bold">(Save 4.17%)</span></span>
+                </label>
+            </div>
+            
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Annual Subscription -->
-                <div class="price-highlight p-6 rounded-lg">
-                    <h4 class="text-xl font-bold mb-2">Annual Subscription</h4>
-                    <div class="text-3xl font-bold mb-2">₹1,20,000</div>
-                    <p class="text-blue-50 mb-4">Per Year (All Branches Included)</p>
+                <!-- Monthly Subscription (initially hidden) -->
+                <div id="monthly-plan" class="price-highlight p-6 rounded-lg">
+                    <h4 class="text-xl font-bold mb-2">Monthly Subscription</h4>
+                    <div class="text-3xl font-bold mb-2">₹10,000</div>
+                    <p class="text-blue-50 mb-4">Per Month (All Branches Included)</p>
                     <ul class="text-sm text-blue-50 space-y-1">
                         <li>✓ Complete ERP System Access</li>
                         <li>✓ Multi-Branch Support</li>
@@ -165,6 +178,25 @@
                         <li>✓ Regular Updates</li>
                         <li>✓ Email & Phone Support</li>
                     </ul>
+                </div>
+                
+                <!-- Annual Subscription (shown by default) -->
+                <div id="annual-plan" class="hidden price-highlight p-6 rounded-lg">
+                    <h4 class="text-xl font-bold mb-2">Annual Subscription</h4>
+                    <div class="flex items-baseline">
+                        <span class="text-3xl font-bold mr-2">₹1,15,000</span>
+                        <span class="text-blue-100 line-through mr-2">₹1,20,000</span>
+                        <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-0.5 rounded">4.17% OFF</span>
+                    </div>
+                    <p class="text-blue-50 mb-4">Per Year (All Branches Included)</p>
+                    <ul class="text-sm text-blue-50 space-y-1">
+                        <li>✓ Complete ERP System Access</li>
+                        <li>✓ Multi-Branch Support</li>
+                        <li>✓ Unlimited Staff & Students</li>
+                        <li>✓ Cloud Hosting & Security</li>
+                        <li>✓ Regular Updates</li>
+                        <li>✓ Email & Phone Support</li>
+                       </ul>
                 </div>
 
                 <!-- One-Time Setup -->
@@ -193,5 +225,40 @@
         </section>
             
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggle = document.getElementById('billing-toggle');
+            const toggleKnob = document.querySelector('.toggle-knob');
+            const monthlyPlan = document.getElementById('monthly-plan');
+            const annualPlan = document.getElementById('annual-plan');
+            
+            // Initialize the toggle state
+            function updateToggleState() {
+                if (toggle.checked) {
+                    toggleKnob.style.transform = 'translateX(1.25rem)';
+                    toggleKnob.parentElement.classList.add('bg-blue-600');
+                    monthlyPlan.classList.add('hidden');
+                    annualPlan.classList.remove('hidden');
+                } else {
+                    toggleKnob.style.transform = 'translateX(0)';
+                    toggleKnob.parentElement.classList.remove('bg-blue-600');
+                    monthlyPlan.classList.remove('hidden');
+                    annualPlan.classList.add('hidden');
+                }
+            }
+            
+            // Set initial state to show monthly plan by default
+            toggle.checked = false;
+            updateToggleState();
+            
+            // Update on toggle
+            toggle.addEventListener('change', updateToggleState);
+        });
+    </script>
+    <style>
+        .toggle-knob {
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
+        }
+    </style>
 </body>
 </html>
