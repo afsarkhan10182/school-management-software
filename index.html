@@ -1,264 +1,365 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>School ERP System - Simple & Affordable</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventory Management System with POS - Quotation</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc;
+      }
+      .bg-blue-gradient {
+        background: linear-gradient(to right, #3b82f6, #1d4ed8);
+      }
+      .text-emerald {
+        color: #10b981;
+      }
+      .border-emerald {
+        border-color: #10b981;
+      }
+      .bg-emerald-light {
+        background-color: #d1fae5;
+      }
+      .bg-blue-light {
+        background-color: #dbeafe;
+      }
+      .table-header {
+        background-color: #1d4ed8;
+        color: #ffffff;
+      }
+      .table-row-even {
+        background-color: #f3f4f6;
+      }
+      .table-row-odd {
+        background-color: #ffffff;
+      }
+
+      .feature-card {
+        transition: transform 0.2s ease-in-out;
+      }
+      .feature-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .price-highlight {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+      }
+
+      /* Responsive table styles */
+      .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+      }
+
+      .responsive-table {
+        min-width: 600px;
+      }
+
+      /* Mobile-specific styles */
+      @media (max-width: 768px) {
+        .mobile-text-sm {
+          font-size: 0.875rem;
         }
-        .bg-blue-gradient {
-            background: linear-gradient(to right, #3b82f6, #1d4ed8);
+        .mobile-text-xs {
+          font-size: 0.75rem;
         }
-        .text-emerald {
-            color: #10b981;
+        .mobile-p-4 {
+          padding: 1rem;
         }
-        .border-emerald {
-            border-color: #10b981;
+        .mobile-mx-2 {
+          margin-left: 0.5rem;
+          margin-right: 0.5rem;
         }
-        .bg-emerald-light {
-            background-color: #d1fae5;
-        }
-        .bg-blue-light {
-            background-color: #dbeafe;
-        }
-        .table-header {
-            background-color: #1d4ed8;
-            color: #ffffff;
-        }
-        .table-row-even {
-            background-color: #f3f4f6;
-        }
-        .table-row-odd {
-            background-color: #ffffff;
-        }
-        
-        .feature-card {
-            transition: transform 0.2s ease-in-out;
-        }
-        .feature-card:hover {
-            transform: translateY(-2px);
-        }
-        
-        .price-highlight {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-        }
-        
-        /* Responsive table styles */
-        .table-container {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            border-radius: 0.5rem;
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
-        }
-        
-        .responsive-table {
-            min-width: 600px;
-        }
-        
-        /* Mobile-specific styles */
-        @media (max-width: 768px) {
-            .mobile-text-sm {
-                font-size: 0.875rem;
-            }
-            .mobile-text-xs {
-                font-size: 0.75rem;
-            }
-            .mobile-p-4 {
-                padding: 1rem;
-            }
-            .mobile-mx-2 {
-                margin-left: 0.5rem;
-                margin-right: 0.5rem;
-            }
-        }
+      }
     </style>
-</head>
-<body class="p-2 sm:p-4 md:p-6 lg:p-8">
-    <div class="max-w-5xl mx-auto bg-white rounded-lg shadow-xl overflow-hidden">
-        <!-- Header Section -->
-        <header class="bg-blue-gradient text-white p-4 sm:p-6 rounded-t-lg">
-            <h1 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 text-center">School ERP Management System</h1>
-            <p class="text-center text-blue-100 text-sm sm:text-base">Simple • Affordable • Multi-Branch Ready</p>
-        </header>
+  </head>
+  <body class="p-2 sm:p-4 md:p-6 lg:p-8">
+    <div
+      class="max-w-5xl mx-auto bg-white rounded-lg shadow-xl overflow-hidden"
+    >
+      <!-- Header Section -->
+      <header class="bg-blue-gradient text-white p-4 sm:p-6 rounded-t-lg">
+        <h1
+          class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-2 text-center"
+        >
+          Inventory Management System with POS
+        </h1>
+        <p class="text-center text-blue-100 text-sm sm:text-base">
+          Comprehensive • Efficient • Business-Ready
+        </p>
+      </header>
 
-        <!-- Project Overview -->
-        <section class="p-3 sm:p-4">
-            <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-3 text-gray-800">Project Overview</h3>
-            <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
-                A comprehensive yet simple School ERP system designed for multiple branches with essential features for your Institution. This web-based solution provides secure, role-based access for administrators, teachers, students, Branch Admin etc across all branches of your institution.
+      <!-- Project Overview -->
+      <section class="p-3 sm:p-4">
+        <h3 class="text-lg sm:text-xl font-bold mb-2 sm:mb-3 text-gray-800">
+          Project Overview
+        </h3>
+        <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+          A versatile inventory management system with an integrated Point of
+          Sale (POS) feature to streamline various aspects of your business
+          operations. Whether you're a small business owner or part of a larger
+          enterprise, this comprehensive platform helps you manage inventory,
+          sales, purchases, and customer interactions efficiently.
+        </p>
+      </section>
+
+      <hr class="border-t border-emerald mx-4 sm:mx-6 my-2" />
+
+      <!-- Key Features -->
+      <section class="p-4 sm:p-6">
+        <h3 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-gray-800">
+          Key Features
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Dynamic Dashboard -->
+          <div
+            class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald"
+          >
+            <h4 class="font-bold text-emerald mb-2">Dynamic Dashboard</h4>
+            <p class="text-sm text-gray-700">
+              Real-time insights: Today's sales, weekly performance, top
+              products, top clients, and recent transactions
             </p>
-        </section>
+          </div>
 
-        <hr class="border-t border-emerald mx-4 sm:mx-6 my-2">
+          <!-- POS System -->
+          <div
+            class="feature-card bg-blue-light p-4 rounded-lg border border-blue-300"
+          >
+            <h4 class="font-bold text-blue-800 mb-2">Point of Sale (POS)</h4>
+            <p class="text-sm text-gray-700">
+              User-friendly POS with professional invoices, discounts, tax
+              options, quick item search, and category filters
+            </p>
+          </div>
 
-        <!-- Core Features -->
-        <section class="p-4 sm:p-6">
-            <h3 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-gray-800">Core Features</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-                <div class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald">
-                    <h4 class="font-bold text-emerald mb-2">Multi-Branch Management</h4>
-                    <p class="text-sm text-gray-700">Centralized control for multiple school branches with branch-specific dashboards and reporting</p>
-                </div>
-                <div class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald">
-                    <h4 class="font-bold text-emerald mb-2">Staff Creation & Management</h4>
-                    <p class="text-sm text-gray-700">Complete staff onboarding, profile creation, role assignment, attendance tracking, and performance monitoring</p>
-                </div>
-                <div class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald">
-                    <h4 class="font-bold text-emerald mb-2">Student Management</h4>
-                    <p class="text-sm text-gray-700">Student registration, profiles, attendance, academic records, and parent communication</p>
-                </div>
-                <div class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald">
-                    <h4 class="font-bold text-emerald mb-2">Subject Management</h4>
-                    <p class="text-sm text-gray-700">Subject creation, allocation to classes, teacher assignment, and curriculum management</p>
-                </div>
-                <div class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald">
-                    <h4 class="font-bold text-emerald mb-2">Attendance Management</h4>
-                    <p class="text-sm text-gray-700">Daily attendance tracking for students and staff, reports, and automated notifications</p>
-                </div>
-                <div class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald">
-                    <h4 class="font-bold text-emerald mb-2">Exam Management</h4>
-                    <p class="text-sm text-gray-700">Exam scheduling, question paper creation, result processing, and performance analytics</p>
-                </div>
-                <div class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald">
-                    <h4 class="font-bold text-emerald mb-2">Certificate Generation</h4>
-                    <p class="text-sm text-gray-700">Multiple certificate types: Transfer, Character, Bonafide, Completion, and custom certificates</p>
-                </div>
-                <div class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald">
-                    <h4 class="font-bold text-emerald mb-2">Academic Management</h4>
-                    <p class="text-sm text-gray-700">Class management, timetable creation, and academic year configuration</p>
-                </div>
-                <div class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald">
-                    <h4 class="font-bold text-emerald mb-2">Fee Management</h4>
-                    <p class="text-sm text-gray-700">Fee structure setup, payment tracking, receipt generation, and financial reporting</p>
-                </div>
-                <div class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald">
-                    <h4 class="font-bold text-emerald mb-2">Reporting & Analytics</h4>
-                    <p class="text-sm text-gray-700">Comprehensive reports for academic performance, attendance, finances, staff performance, and custom report generation</p>
-                </div>
+          <!-- Product Management -->
+          <div
+            class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald"
+          >
+            <h4 class="font-bold text-emerald mb-2">Product Management</h4>
+            <p class="text-sm text-gray-700">
+              Manage products (standard, variable, service), stock transfers,
+              barcode printing, warehouse management, and export data
+            </p>
+          </div>
+
+          <!-- Sales & Purchase -->
+          <div
+            class="feature-card bg-blue-light p-4 rounded-lg border border-blue-300"
+          >
+            <h4 class="font-bold text-blue-800 mb-2">
+              Sales & Purchase Management
+            </h4>
+            <p class="text-sm text-gray-700">
+              Quotations, sales, purchases, returns management with email/SMS
+              communication and export options (PDF/Excel)
+            </p>
+          </div>
+
+          <!-- Accounting -->
+          <div
+            class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald"
+          >
+            <h4 class="font-bold text-emerald mb-2">Accounting</h4>
+            <p class="text-sm text-gray-700">
+              Account management, deposits & expenses, payment methods, and
+              comprehensive financial tracking
+            </p>
+          </div>
+
+          <!-- Customer & Supplier -->
+          <div
+            class="feature-card bg-blue-light p-4 rounded-lg border border-blue-300"
+          >
+            <h4 class="font-bold text-blue-800 mb-2">
+              Customer & Supplier Management
+            </h4>
+            <p class="text-sm text-gray-700">
+              Manage customer and supplier information with export capabilities
+              and relationship tracking
+            </p>
+          </div>
+
+          <!-- User Management -->
+          <div
+            class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald"
+          >
+            <h4 class="font-bold text-emerald mb-2">User Management</h4>
+            <p class="text-sm text-gray-700">
+              User control, role assignment, permissions, and warehouse
+              assignment for better access control
+            </p>
+          </div>
+
+          <!-- Reports -->
+          <div
+            class="feature-card bg-blue-light p-4 rounded-lg border border-blue-300"
+          >
+            <h4 class="font-bold text-blue-800 mb-2">Comprehensive Reports</h4>
+            <p class="text-sm text-gray-700">
+              Inventory, product, profit & loss, customer, supplier, sale,
+              purchase, and payment reports with quantity alerts
+            </p>
+          </div>
+
+          <!-- Customization -->
+          <div
+            class="feature-card bg-emerald-light p-4 rounded-lg border border-emerald"
+          >
+            <h4 class="font-bold text-emerald mb-2">
+              Customization & Settings
+            </h4>
+            <p class="text-sm text-gray-700">
+              Logo & company customization, multi-language support (English,
+              French, Arabic), email/SMS notifications, and currency settings
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="border-t border-emerald mx-4 sm:mx-6 my-2" />
+
+      <!-- Pricing Structure -->
+      <section class="p-4 sm:p-6">
+        <h3 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-gray-800">
+          Pricing Structure
+        </h3>
+
+        <!-- Toggle Switch -->
+        <div class="flex justify-center items-center mb-8">
+          <span class="text-gray-700 font-medium mr-3">Monthly</span>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input
+              type="checkbox"
+              id="billing-toggle"
+              class="sr-only"
+              checked
+            />
+            <div class="w-11 h-6 bg-gray-200 rounded-full relative">
+              <div
+                class="toggle-knob absolute left-0.5 top-0.5 bg-white border border-gray-300 rounded-full h-5 w-5 transition-transform duration-200"
+              ></div>
             </div>
-        </section>
+            <span class="ml-3 text-gray-700 font-medium"
+              >Yearly
+              <span class="text-emerald font-bold">(Save 4.17%)</span></span
+            >
+          </label>
+        </div>
 
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Monthly Subscription (initially hidden) -->
+          <div id="monthly-plan" class="hidden price-highlight p-6 rounded-lg">
+            <h4 class="text-xl font-bold mb-2">Monthly Subscription</h4>
+            <div class="text-3xl font-bold mb-2">₹7,000</div>
+            <p class="text-blue-50 mb-4">Per Month (All Features Included)</p>
+            <ul class="text-sm text-blue-50 space-y-1">
+              <li>✓ Complete Inventory Management System</li>
+              <li>✓ Point of Sale (POS) Feature</li>
+              <li>✓ Unlimited Products & Transactions</li>
+              <li>✓ Multi-Warehouse Support</li>
+              <li>✓ Cloud Hosting & Security</li>
+              <li>✓ Regular Updates & Maintenance</li>
+              <li>✓ Email & Phone Support</li>
+              <li>✓ Multi-Language Support</li>
+              <li>✓ 6 Months Support Included</li>
+            </ul>
+          </div>
 
-        <hr class="border-t border-emerald mx-4 sm:mx-6 my-2">
-
-        <!-- Pricing Structure -->
-        <section class="p-4 sm:p-6">
-            <h3 class="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-gray-800">Pricing Structure</h3>
-            
-            <!-- Toggle Switch -->
-            <div class="flex justify-center items-center mb-8">
-                <span class="text-gray-700 font-medium mr-3">Monthly</span>
-                <label class="relative inline-flex items-center cursor-pointer">
-                    <input type="checkbox" id="billing-toggle" class="sr-only">
-                    <div class="w-11 h-6 bg-gray-200 rounded-full relative">
-                        <div class="toggle-knob absolute left-0.5 top-0.5 bg-white border border-gray-300 rounded-full h-5 w-5 transition-transform duration-200"></div>
-                    </div>
-                    <span class="ml-3 text-gray-700 font-medium">Yearly <span class="text-emerald font-bold">(Save 4.17%)</span></span>
-                </label>
+          <!-- Annual Subscription (initially shown) -->
+          <div id="annual-plan" class="price-highlight p-6 rounded-lg">
+            <h4 class="text-xl font-bold mb-2">Annual Subscription</h4>
+            <div class="flex items-baseline">
+              <span class="text-3xl font-bold mr-2">₹80,000</span>
+              <span class="text-blue-100 line-through mr-2">₹84,000</span>
+              <span
+                class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-0.5 rounded"
+                >4.17% OFF</span
+              >
             </div>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Monthly Subscription (initially hidden) -->
-                <div id="monthly-plan" class="price-highlight p-6 rounded-lg">
-                    <h4 class="text-xl font-bold mb-2">Monthly Subscription</h4>
-                    <div class="text-3xl font-bold mb-2">₹10,000</div>
-                    <p class="text-blue-50 mb-4">Per Month (All Branches Included)</p>
-                    <ul class="text-sm text-blue-50 space-y-1">
-                        <li>✓ Complete ERP System Access</li>
-                        <li>✓ Multi-Branch Support</li>
-                        <li>✓ Unlimited Staff & Students</li>
-                        <li>✓ Cloud Hosting & Security</li>
-                        <li>✓ Regular Updates</li>
-                        <li>✓ Email & Phone Support</li>
-                    </ul>
-                </div>
-                
-                <!-- Annual Subscription (shown by default) -->
-                <div id="annual-plan" class="hidden price-highlight p-6 rounded-lg">
-                    <h4 class="text-xl font-bold mb-2">Annual Subscription</h4>
-                    <div class="flex items-baseline">
-                        <span class="text-3xl font-bold mr-2">₹1,15,000</span>
-                        <span class="text-blue-100 line-through mr-2">₹1,20,000</span>
-                        <span class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2 py-0.5 rounded">4.17% OFF</span>
-                    </div>
-                    <p class="text-blue-50 mb-4">Per Year (All Branches Included)</p>
-                    <ul class="text-sm text-blue-50 space-y-1">
-                        <li>✓ Complete ERP System Access</li>
-                        <li>✓ Multi-Branch Support</li>
-                        <li>✓ Unlimited Staff & Students</li>
-                        <li>✓ Cloud Hosting & Security</li>
-                        <li>✓ Regular Updates</li>
-                        <li>✓ Email & Phone Support</li>
-                       </ul>
-                </div>
+            <p class="text-blue-50 mb-4">Per Year (All Features Included)</p>
+            <ul class="text-sm text-blue-50 space-y-1">
+              <li>✓ Complete Inventory Management System</li>
+              <li>✓ Point of Sale (POS) Feature</li>
+              <li>✓ Unlimited Products & Transactions</li>
+              <li>✓ Multi-Warehouse Support</li>
+              <li>✓ Cloud Hosting & Security</li>
+              <li>✓ Regular Updates & Maintenance</li>
+              <li>✓ Email & Phone Support</li>
+              <li>✓ Multi-Language Support</li>
+              <li>✓ 6 Months Support Included</li>
+            </ul>
+          </div>
 
-                <!-- One-Time Setup -->
-                <div class="bg-blue-light p-6 rounded-lg border-2 border-blue-300">
-                    <h4 class="text-xl font-bold mb-2 text-blue-800">One-Time Setup</h4>
-                    <div class="text-2xl font-bold mb-2 text-blue-800">Cost to be Discussed</div>
-                    <p class="text-blue-700 mb-4">Customized based on your requirements</p>
-                    <ul class="text-sm text-blue-700 space-y-1">
-                        <li>✓ System Configuration</li>
-                        <li>✓ Staff Training Sessions</li>
-                        <li>✓ Data Migration Support</li>
-                        <li>✓ Custom Branding Setup</li>
-                        <li>✓ Initial Data Entry</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-                <!-- Note Section -->
-        <section class="p-3 sm:p-4">
-            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                <p class="text-sm text-yellow-800">
-                    <strong>💡 Customization & On-Demand Features:</strong> Many more features are in development! Any type of customization or on-demand feature requests will be accepted and implemented based on your specific requirements. We're committed to making this ERP system perfectly tailored to your institution's needs.
-                </p>
-            </div>
-        </section>
-            
+          <!-- One-Time Setup -->
+          <div class="bg-blue-light p-6 rounded-lg border-2 border-blue-300">
+            <h4 class="text-xl font-bold mb-2 text-blue-800">
+              One-Time Setup Fee
+            </h4>
+            <div class="text-3xl font-bold mb-2 text-blue-800">₹3,50,000</div>
+            <p class="text-blue-700 mb-4">
+              One-time payment for complete system setup
+            </p>
+            <ul class="text-sm text-blue-700 space-y-1">
+              <li>✓ System Installation & Configuration</li>
+              <li>✓ Staff Training Sessions</li>
+              <li>✓ Data Migration Support</li>
+              <li>✓ Custom Branding Setup</li>
+              <li>✓ Initial Data Entry</li>
+              <li>✓ System Customization</li>
+              <li>✓ Integration Support</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </div>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const toggle = document.getElementById('billing-toggle');
-            const toggleKnob = document.querySelector('.toggle-knob');
-            const monthlyPlan = document.getElementById('monthly-plan');
-            const annualPlan = document.getElementById('annual-plan');
-            
-            // Initialize the toggle state
-            function updateToggleState() {
-                if (toggle.checked) {
-                    toggleKnob.style.transform = 'translateX(1.25rem)';
-                    toggleKnob.parentElement.classList.add('bg-blue-600');
-                    monthlyPlan.classList.add('hidden');
-                    annualPlan.classList.remove('hidden');
-                } else {
-                    toggleKnob.style.transform = 'translateX(0)';
-                    toggleKnob.parentElement.classList.remove('bg-blue-600');
-                    monthlyPlan.classList.remove('hidden');
-                    annualPlan.classList.add('hidden');
-                }
-            }
-            
-            // Set initial state to show monthly plan by default
-            toggle.checked = false;
-            updateToggleState();
-            
-            // Update on toggle
-            toggle.addEventListener('change', updateToggleState);
-        });
+      document.addEventListener("DOMContentLoaded", function () {
+        const toggle = document.getElementById("billing-toggle");
+        const toggleKnob = document.querySelector(".toggle-knob");
+        const monthlyPlan = document.getElementById("monthly-plan");
+        const annualPlan = document.getElementById("annual-plan");
+
+        // Initialize the toggle state
+        function updateToggleState() {
+          if (toggle.checked) {
+            toggleKnob.style.transform = "translateX(1.25rem)";
+            toggleKnob.parentElement.classList.add("bg-blue-600");
+            monthlyPlan.classList.add("hidden");
+            annualPlan.classList.remove("hidden");
+          } else {
+            toggleKnob.style.transform = "translateX(0)";
+            toggleKnob.parentElement.classList.remove("bg-blue-600");
+            monthlyPlan.classList.remove("hidden");
+            annualPlan.classList.add("hidden");
+          }
+        }
+
+        // Set initial state to show yearly plan by default
+        toggle.checked = true;
+        updateToggleState();
+
+        // Update on toggle
+        toggle.addEventListener("change", updateToggleState);
+      });
     </script>
     <style>
-        .toggle-knob {
-            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
-        }
+      .toggle-knob {
+        transition: transform 0.2s ease-in-out,
+          background-color 0.2s ease-in-out;
+      }
     </style>
-</body>
+  </body>
 </html>
